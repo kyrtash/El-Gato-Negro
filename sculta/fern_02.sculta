@@ -1,0 +1,80 @@
+units("mm")
+
+# fern_02 — Helecho botanico de jardin nocturno (aprox 990 x 940 x 428 mm)
+# 1. Macizo de tierra humeda con rebaje organico
+soil_mound_base = revolve([
+  (0, 0), (245, 0), (240, 28), (205, 58), (130, 82), (0, 86)
+], segs=28)
+  | cut(cyl(55, 8, z0=79) | move(75, 40, 0))
+  | bevel(bottom_rim, 2.0)
+  | mat("damp_loam_soil", color=(0.15, 0.11, 0.08), metallic=0.0, roughness=0.92)
+
+# 2. Bordillo circular de piedra musgosa alrededor del cepellon con juntas radiales
+_stone_cut = box(6, 55, 42, z0=8) | bevel(vertical, 1.0)
+mossy_border_ring = revolve([
+  (246, 0), (290, 0), (284, 34), (248, 38), (246, 0)
+], segs=28)
+  | cut(_stone_cut | pattern_radial(12, r=268, axis=z))
+  | bevel(top_rim, 2.5)
+  | bevel(bottom_rim, 1.5)
+  | mat("mossy_garden_stone", color=(0.24, 0.27, 0.21), metallic=0.02, roughness=0.86)
+
+# 3. Corona rizomatosa fibrosa central con escalon plano a z=118 y meseta superior a z=136
+rhizome_crown_core = revolve([
+  (0, 86), (68, 86), (68, 118), (46, 118), (46, 136), (0, 136)
+], segs=24)
+  | cut(box(10, 14, 24, z0=90) | pattern_radial(8, r=68, axis=z))
+  | bevel(bottom_rim, 1.5)
+  | bevel(top_rim, 1.2)
+  | mat("fibrous_fern_crown", color=(0.22, 0.16, 0.10), metallic=0.02, roughness=0.88)
+
+# Funcion generadora de fronde botanico dentado con nervadura central (loft monotonico + rot)
+def make_outer_frond(ang=0, reach=435, lift=145) = loft([
+    (0, [(-8, -6), (0, -6), (0, 6), (-8, 6)]),
+    (110, [(-75, -24), (-67, -24), (-67, 24), (-75, 24)]),
+    (245, [(-lift, -50), (-lift + 8, -50), (-lift + 8, 50), (-lift, 50)]),
+    (360, [(-lift + 42, -32), (-lift + 50, -32), (-lift + 50, 32), (-lift + 42, 32)]),
+    (reach, [(-46, -6), (-39, -6), (-39, 6), (-46, 6)])
+  ])
+  | bevel(outer_rim, 1.0)
+  | cut(cyl(11, 220, z0=0) | rot(0, 90, 0) | move(-180, 34, 165))
+  | cut(cyl(11, 220, z0=0) | rot(0, 90, 0) | move(-180, -34, 165))
+  | cut(cyl(13, 220, z0=0) | rot(0, 90, 0) | move(-180, 44, 245))
+  | cut(cyl(13, 220, z0=0) | rot(0, 90, 0) | move(-180, -44, 245))
+  | cut(cyl(11, 220, z0=0) | rot(0, 90, 0) | move(-180, 34, 320))
+  | cut(cyl(11, 220, z0=0) | rot(0, 90, 0) | move(-180, -34, 320))
+  | add(tube([(-4, 0, 0), (-71, 0, 110), (-lift + 4, 0, 245), (-lift + 46, 0, 360), (-42, 0, reach - 2)], r=3.6))
+  | rot(0, 90, 0)
+  | move(54, 0, 118)
+  | rot(0, 0, ang)
+
+def make_inner_frond(ang=36, reach=295, lift=288) = loft([
+    (0, [(-7, -5), (0, -5), (0, 5), (-7, 5)]),
+    (95, [(-132, -20), (-125, -20), (-125, 20), (-132, 20)]),
+    (185, [(-236, -38), (-229, -38), (-229, 38), (-236, 38)]),
+    (248, [(-lift, -24), (-lift + 7, -24), (-lift + 7, 24), (-lift, 24)]),
+    (reach, [(-254, -5), (-248, -5), (-248, 5), (-254, 5)])
+  ])
+  | bevel(outer_rim, 0.9)
+  | cut(cyl(10, 340, z0=0) | rot(0, 90, 0) | move(-320, 28, 140))
+  | cut(cyl(10, 340, z0=0) | rot(0, 90, 0) | move(-320, -28, 140))
+  | cut(cyl(10, 340, z0=0) | rot(0, 90, 0) | move(-320, 30, 210))
+  | cut(cyl(10, 340, z0=0) | rot(0, 90, 0) | move(-320, -30, 210))
+  | add(tube([(-3.5, 0, 0), (-128, 0, 95), (-232, 0, 185), (-lift + 3.5, 0, 248), (-251, 0, reach - 2)], r=3.0))
+  | rot(0, 90, 0)
+  | move(32, 0, 136)
+  | rot(0, 0, ang)
+
+# 4..8 Cinco frondes exteriores arqueados (corona baja, cada 72 grados)
+frond_outer_01 = make_outer_frond(0, 440, 148)   | mat("deep_fern_frond", color=(0.14, 0.30, 0.13), metallic=0.02, roughness=0.58)
+frond_outer_02 = make_outer_frond(72, 425, 138)  | mat("deep_fern_frond", color=(0.14, 0.30, 0.13), metallic=0.02, roughness=0.58)
+frond_outer_03 = make_outer_frond(144, 438, 152) | mat("olive_fern_frond", color=(0.17, 0.34, 0.14), metallic=0.02, roughness=0.56)
+frond_outer_04 = make_outer_frond(216, 420, 135) | mat("deep_fern_frond", color=(0.14, 0.30, 0.13), metallic=0.02, roughness=0.58)
+frond_outer_05 = make_outer_frond(288, 432, 144) | mat("olive_fern_frond", color=(0.17, 0.34, 0.14), metallic=0.02, roughness=0.56)
+
+# 9..13 Cinco frondes interiores erguidos (corona alta intercalada a +36 grados)
+frond_inner_01 = make_inner_frond(36, 300, 292)  | mat("emerald_new_frond", color=(0.20, 0.40, 0.16), metallic=0.02, roughness=0.52)
+frond_inner_02 = make_inner_frond(108, 288, 276) | mat("emerald_new_frond", color=(0.20, 0.40, 0.16), metallic=0.02, roughness=0.52)
+frond_inner_03 = make_inner_frond(180, 298, 288) | mat("emerald_new_frond", color=(0.20, 0.40, 0.16), metallic=0.02, roughness=0.52)
+frond_inner_04 = make_inner_frond(252, 284, 270) | mat("olive_fern_frond", color=(0.17, 0.34, 0.14), metallic=0.02, roughness=0.56)
+frond_inner_05 = make_inner_frond(324, 292, 282) | mat("emerald_new_frond", color=(0.20, 0.40, 0.16), metallic=0.02, roughness=0.52)

@@ -1,0 +1,110 @@
+units("mm")
+
+# Lantern_01 — Farol tormenta victoriano de laton y vidrio (aprox 122 x 108 x 294 mm)
+# 1. Zocalo escalonado inferior con anillo antideslizante
+lantern_base_pedestal = revolve([
+  (28, 0), (50, 0), (50, 6), (45, 10), (45, 16), (28, 16), (28, 0)
+], segs=32)
+  | bevel(top_rim, 0.8)
+  | bevel(bottom_rim, 0.8)
+  | mat("aged_brass_base", color=(0.72, 0.54, 0.25), metallic=0.90, roughness=0.30)
+
+# 2. Deposito de aceite hueco con hombro amplio plano para boca de llenado y base de jaula
+fuel_tank_reservoir = revolve([
+  (30, 16), (48, 16), (55, 34), (53, 54), (51, 66),
+  (26, 66), (26, 61), (45, 52), (48, 34), (42, 21), (30, 21), (30, 16)
+], segs=32)
+  | add(cyl(34, 6, z0=16) | bevel(top_rim, 0.8))
+  | bevel(top_rim, 0.7)
+  | mat("burnished_brass_tank", color=(0.80, 0.61, 0.29), metallic=0.92, roughness=0.24)
+
+# 3. Cuello de llenado roscado asentado a ras sobre la cubierta superior del deposito (-x)
+filler_neck_collar = pipe(6.0, 4.4, 8)
+  | on(fuel_tank_reservoir)
+  | move(-38.5, 0, 0)
+  | bevel(top_rim, 0.5)
+  | mat("aged_brass_base", color=(0.72, 0.54, 0.25), metallic=0.90, roughness=0.30)
+
+# 4. Tapon roscado moleteado del deposito (rosca interna sin solapar y cabeza apoyada a ras)
+_knurl_notch = box(1.6, 2.8, 5.5, z0=-0.5)
+filler_cap_threaded = thread(3.4, 4.0, 1.5, 3)
+  | add(cyl(6.8, 5.0, z0=4.2) | cut(_knurl_notch | pattern_radial(12, r=6.9, axis=z)) | bevel(top_rim, 0.5))
+  | align_z0(69.8)
+  | move(-38.5, 0, 0)
+  | mat("copper_filler_cap", color=(0.74, 0.45, 0.24), metallic=0.88, roughness=0.32)
+
+# 5. Galeria de quemador perforada con 12 ranuras de admision de aire (apoyada a ras en z=66)
+_air_slot = box(2.8, 8.0, 12.0, z0=71) | bevel(vertical, 0.4)
+burner_collar_vented = revolve([
+  (19, 66), (29, 66), (30, 88), (22, 88), (22, 84), (27, 84), (26, 70), (19, 70), (19, 66)
+], segs=32)
+  | cut(_air_slot | pattern_radial(12, r=28, axis=z))
+  | bevel(top_rim, 0.6)
+  | mat("dark_bronze_burner", color=(0.35, 0.27, 0.17), metallic=0.84, roughness=0.36)
+
+# 6. Rueda moleteada de ajuste de mecha en el lateral derecho (+x, fuera de la jaula)
+_dial_notch = box(2.0, 2.0, 5.0, z0=-0.5)
+wick_adjuster_wheel = cyl(8.5, 4.0)
+  | cut(_dial_notch | pattern_radial(12, r=8.5, axis=z))
+  | bevel(top_rim, 0.4)
+  | bevel(bottom_rim, 0.4)
+  | add(cyl(2.2, 26.0, z0=-25.8))
+  | rot(0, 90, 0)
+  | move(57.0, 0, 77.0)
+  | mat("brass_knurl", color=(0.84, 0.66, 0.31), metallic=0.94, roughness=0.22)
+
+# 7. Boquilla conica del quemador y mecha plana interna
+wick_nozzle_cone = cone(15, 8, 22, z0=66)
+  | add(box(10, 3.0, 10, z0=87) | bevel(top_rim, 0.5))
+  | bevel(outer_rim, 0.5)
+  | mat("oxidized_brass_nozzle", color=(0.56, 0.43, 0.22), metallic=0.82, roughness=0.38)
+
+# 8. Llama calida luminosa sobre la mecha
+flame_ember_core = revolve([
+  (0, 97), (4.5, 101), (5.8, 107), (3.2, 115), (0, 121)
+], segs=20)
+  | mat("lantern_flame_glow", color=(1.0, 0.74, 0.28), metallic=0.0, roughness=0.20, emissive=(1.0, 0.56, 0.14))
+
+# 9. Globo protector de vidrio soplado hueco (espesor real 3 mm, apoyado en z=88..206)
+glass_chimney_globe = revolve([
+  (26, 88), (29, 88), (41, 125), (41, 165), (29, 206), (26, 206),
+  (26, 202), (38, 163), (38, 126), (26, 92), (26, 88)
+], segs=32)
+  | bevel(top_rim, 0.6)
+  | bevel(bottom_rim, 0.6)
+  | mat("hurricane_glass", color=(0.94, 0.97, 1.0, 0.34), metallic=0.0, roughness=0.06, transmission=0.90)
+
+# 10. Caperuza superior ventilada con doble ala, orificios y pivotes laterales para el asa
+_exhaust_hole = cyl(2.6, 12.0, axis=x)
+ventilator_chimney_crown = revolve([
+  (25, 206), (40, 206), (40, 212), (31, 218), (31, 240), (36, 246),
+  (24, 256), (14, 260), (0, 260), (0, 255), (12, 255), (27, 238),
+  (27, 216), (25, 211), (25, 206)
+], segs=32)
+  | cut(_exhaust_hole | pattern_radial(8, r=29, axis=z) | rot(0, 0, 22.5) | move(0, 0, 229))
+  | add(cyl(4.5, 6.0, axis=x) | move(-33.0, 0, 230))
+  | add(cyl(4.5, 6.0, axis=x) | move(33.0, 0, 230))
+  | bevel(outer_rim, 0.7)
+  | mat("aged_brass_crown", color=(0.72, 0.54, 0.25), metallic=0.90, roughness=0.30)
+
+# 11. Jaula protectora de 4 varillas rotada 45 deg (aro inferior externo r=47.5..50.5)
+_guard_bar = tube([
+  (49, 0, 68), (52, 0, 118), (52, 0, 170), (41, 0, 204)
+], r=2.2)
+guard_frame_cage = pipe(50.5, 47.5, 5, z0=66)
+  | add(pipe(42.5, 39.5, 5, z0=201))
+  | add(_guard_bar)
+  | add(_guard_bar | rot(0, 0, 90))
+  | add(_guard_bar | rot(0, 0, 180))
+  | add(_guard_bar | rot(0, 0, 270))
+  | rot(0, 0, 45)
+  | bevel(outer_rim, 0.4)
+  | mat("blackened_iron_cage", color=(0.15, 0.16, 0.18), metallic=0.88, roughness=0.40)
+
+# 12. Asa curva superior de transporte apoyada en los pivotes laterales (x=+/-36.0)
+bail_handle_arch = tube([
+  (-38.8, 0, 230), (-56, 0, 246), (-46, 0, 278), (0, 0, 294), (46, 0, 278), (56, 0, 246), (38.8, 0, 230)
+], r=2.6)
+  | add(cyl(4.2, 3.0, axis=x) | move(-37.5, 0, 230) | bevel(outer_rim, 0.4))
+  | add(cyl(4.2, 3.0, axis=x) | move(37.5, 0, 230) | bevel(outer_rim, 0.4))
+  | mat("forged_steel_bail", color=(0.24, 0.26, 0.29), metallic=0.90, roughness=0.34)

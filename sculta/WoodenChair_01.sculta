@@ -1,0 +1,113 @@
+units("mm")
+
+# WoodenChair_01 — Silla victoriana de nogal torneado (460 x 460 x 980 mm)
+# Geometria de patas delanteras torneadas con bloques de ensamblaje (pommels) a z=140..185 y z=390..438
+_front_leg_proto = revolve([
+  (0, 0), (14, 0), (16, 18), (12, 34), (19, 68), (14, 110),
+  (18, 138), (0, 138)
+], segs=24)
+  | add(box(36, 36, 48, z0=138) | bevel(vertical, 1.5))
+  | add(revolve([
+      (0, 186), (17, 186), (22, 240), (15, 295), (21, 350), (17, 388), (0, 388)
+    ], segs=24))
+  | add(box(36, 36, 50, z0=388) | bevel(vertical, 1.5))
+
+leg_front_left = _front_leg_proto
+  | move(-180, 175, 0)
+  | mat("turned_walnut", color=(0.31, 0.17, 0.09), metallic=0.04, roughness=0.58)
+
+leg_front_right = _front_leg_proto
+  | move(180, 175, 0)
+  | mat("turned_walnut", color=(0.31, 0.17, 0.09), metallic=0.04, roughness=0.58)
+
+# Patas traseras con seccion cuadrada achaflanada y dado inferior/superior para chambrana y faldón
+_rear_leg_proto = box(36, 36, 438, z0=0)
+  | bevel(vertical, 2.0)
+  | bevel(bottom_rim, 1.5)
+
+leg_rear_left = _rear_leg_proto
+  | move(-180, -185, 0)
+  | mat("turned_walnut", color=(0.31, 0.17, 0.09), metallic=0.04, roughness=0.58)
+
+leg_rear_right = _rear_leg_proto
+  | move(180, -185, 0)
+  | mat("turned_walnut", color=(0.31, 0.17, 0.09), metallic=0.04, roughness=0.58)
+
+# Chambranas laterales e intermedia asentadas a ras entre caras planas (y=-167..157 -> L=324, x=+/-162..180)
+stretcher_left = box(24, 324, 26, z0=150)
+  | bevel(vertical, 2.0)
+  | bevel(top_rim, 1.5)
+  | move(-180, -5, 0)
+  | mat("walnut_stretcher", color=(0.28, 0.15, 0.08), metallic=0.04, roughness=0.62)
+
+stretcher_right = box(24, 324, 26, z0=150)
+  | bevel(vertical, 2.0)
+  | bevel(top_rim, 1.5)
+  | move(180, -5, 0)
+  | mat("walnut_stretcher", color=(0.28, 0.15, 0.08), metallic=0.04, roughness=0.62)
+
+stretcher_center = box(336, 24, 24, z0=151)
+  | bevel(top_rim, 1.5)
+  | bevel(bottom_rim, 1.5)
+  | move(0, -5, 0)
+  | mat("walnut_stretcher", color=(0.28, 0.15, 0.08), metallic=0.04, roughness=0.62)
+
+# Faldón bastidor hueco bajo el asiento (apoyado entre las 4 patas superiores, z=392..438)
+seat_apron_frame = box(324, 324, 46, z0=392)
+  | cut(box(276, 276, 52, z0=389))
+  | move(0, -5, 0)
+  | bevel(bottom_rim, 2.0)
+  | mat("carved_walnut_apron", color=(0.34, 0.19, 0.10), metallic=0.04, roughness=0.60)
+
+# Asiento ergonomico con rebaje anatomico y frente redondeado apoyado sobre patas y faldon (z=438..472)
+chair_seat_plank = box(460, 450, 34, z0=438)
+  | cut(cyl(140, 12, z0=465) | scale(1.2, 1.0, 1.0) | move(0, 15, 0))
+  | bevel(vertical, 16.0)
+  | bevel(top_rim, 3.5)
+  | bevel(bottom_rim, 2.5)
+  | move(0, -5, 0)
+  | mat("carved_walnut_seat", color=(0.37, 0.21, 0.11), metallic=0.04, roughness=0.54)
+
+# Montantes verticales del respaldo (loft inclinado hacia atras, apoyados a ras en z=472..926)
+_stile_proto = loft([
+  (472, [(-18, -18), (18, -18), (18, 18), (-18, 18)]),
+  (605, [(-18, -26), (18, -26), (18, 10), (-18, 10)]),
+  (926, [(-15, -48), (15, -48), (15, -14), (-15, -14)])
+])
+  | bevel(vertical, 2.5)
+
+backrest_stile_left = _stile_proto
+  | move(-180, -185, 0)
+  | mat("turned_walnut", color=(0.31, 0.17, 0.09), metallic=0.04, roughness=0.58)
+
+backrest_stile_right = _stile_proto
+  | move(180, -185, 0)
+  | mat("turned_walnut", color=(0.31, 0.17, 0.09), metallic=0.04, roughness=0.58)
+
+# Travesaño inferior del respaldo entre ambos montantes (z=565..598)
+backrest_lower_rail = box(324, 24, 33, z0=565)
+  | bevel(top_rim, 1.8)
+  | bevel(bottom_rim, 1.8)
+  | move(0, -196, 0)
+  | mat("walnut_stretcher", color=(0.28, 0.15, 0.08), metallic=0.04, roughness=0.60)
+
+# Pala central calada victoriana entre travesaño inferior y copete superior (z=598..926)
+backrest_center_splat = loft([
+  (598, [(-58, -10), (58, -10), (58, 10), (-58, 10)]),
+  (760, [(-46, -24), (46, -24), (46, -4), (-46, -4)]),
+  (926, [(-64, -38), (64, -38), (64, -18), (-64, -18)])
+])
+  | bevel(vertical, 1.5)
+  | cut(box(18, 60, 180, z0=660) | rot(2.8, 0, 0) | move(-24, -22, 0))
+  | cut(box(18, 60, 180, z0=660) | rot(2.8, 0, 0) | move(24, -22, 0))
+  | move(0, -196, 0)
+  | mat("carved_walnut_seat", color=(0.37, 0.21, 0.11), metallic=0.04, roughness=0.54)
+
+# Copete superior tallado apoyado sobre ambos montantes y la pala (z=926..982)
+backrest_crest_rail = box(428, 44, 56, z0=926)
+  | bevel(vertical, 6.0)
+  | bevel(top_rim, 3.0)
+  | bevel(bottom_rim, 2.0)
+  | cut(box(120, 10, 20, z0=944) | bevel(outer_rim, 2.0) | move(0, 19, 0))
+  | move(0, -216, 0)
+  | mat("carved_walnut_crest", color=(0.39, 0.22, 0.11), metallic=0.04, roughness=0.50)

@@ -1,0 +1,120 @@
+units("mm")
+
+# Hero_GrandfatherClock — Reloj de péndulo de pie victoriano (540 x 340 x 2180 mm)
+# 1. Zócalo inferior moldurado con rodapié escalonado y cuarterón frontal rebajado (z=0..340)
+plinth_base_pedestal = box(540.0, 340.0, 56.0, z0=0)
+  | bevel(top_rim, 8.0)
+  | bevel(vertical, 4.0)
+  | add(box(480.0, 300.0, 284.0, z0=56) | bevel(vertical, 4.0))
+  | cut(box(370.0, 12.0, 200.0, z0=96) | move(0, -148, 0))
+  | cut(box(390.0, 14.0, 26.0, z0=8) | move(0, -166, 0))
+  | mat("dark_walnut_plinth", color=(0.20, 0.12, 0.08), metallic=0.04, roughness=0.46)
+
+# 2. Cuerpo intermedio hueco con moldura de transición inferior y cámara interior del péndulo (z=340..1540)
+waist_trunk_shell = box(504.0, 320.0, 38.0, z0=340)
+  | bevel(top_rim, 8.0)
+  | bevel(bottom_rim, 4.0)
+  | add(box(420.0, 260.0, 1162.0, z0=378) | bevel(vertical, 5.0))
+  | cut(box(320.0, 190.0, 1080.0, z0=420) | move(0, -40, 0))
+  | mat("aged_mahogany_case", color=(0.25, 0.14, 0.09), metallic=0.04, roughness=0.40)
+
+# 3. Marco moldurado de puerta del cuerpo central apoyado a ras del vano frontal (z=420..1500)
+waist_door_frame = box(364.0, 22.0, 1080.0, z0=420)
+  | bevel(outer_rim, 2.5)
+  | cut(box(270.0, 36.0, 940.0, z0=490))
+  | align(y, max, -130.0)
+  | mat("carved_mahogany_door", color=(0.28, 0.16, 0.10), metallic=0.05, roughness=0.38)
+
+# 4. Cristal transparente biselado encajado en la ventana de la puerta (z=490..1430)
+waist_door_crystal = box(270.0, 6.0, 940.0, z0=490)
+  | move(0, -141.0, 0)
+  | mat("beveled_door_glass", color=(0.86, 0.92, 0.94), metallic=0.0, roughness=0.06, transmission=0.88)
+
+# 5. Péndulo completo de latón pulido suspendido del techo de la cámara (z=472..1500)
+brass_pendulum_assembly = box(8.0, 6.0, 900.0, z0=600)
+  | bevel(vertical, 1.5)
+  | add(cyl(76.0, 22.0, axis=y) | scale(1.0, 0.55, 1.0) | bevel(outer_rim, 4.0) | move(0, 0, 560))
+  | add(cyl(10.0, 16.0, z0=472) | bevel(bottom_rim, 2.0))
+  | move(0, -24.0, 0)
+  | mat("polished_brass_pendulum", color=(0.88, 0.72, 0.30), metallic=0.95, roughness=0.16)
+
+# 6. Pesa motriz izquierda de latón con cadena y soporte superior (x=-100, z=1080..1500)
+brass_weight_left = cyl(3.0, 240.0, z0=1260)
+  | add(box(18.0, 18.0, 14.0, z0=1486) | bevel(outer_rim, 2.0))
+  | add(cyl(24.0, 180.0, z0=1080) | bevel(top_rim, 4.0) | bevel(bottom_rim, 4.0))
+  | move(-100.0, -24.0, 0)
+  | mat("turned_brass_weight", color=(0.82, 0.66, 0.28), metallic=0.92, roughness=0.22)
+
+# 7. Pesa motriz derecha de latón escalonada con cadena y soporte superior (x=100, z=970..1500)
+brass_weight_right = cyl(3.0, 350.0, z0=1150)
+  | add(box(18.0, 18.0, 14.0, z0=1486) | bevel(outer_rim, 2.0))
+  | add(cyl(24.0, 180.0, z0=970) | bevel(top_rim, 4.0) | bevel(bottom_rim, 4.0))
+  | move(100.0, -24.0, 0)
+  | mat("turned_brass_weight", color=(0.82, 0.66, 0.28), metallic=0.92, roughness=0.22)
+
+# 8. Caja superior de cabeza y cornisa escalonada con cámara frontal abierta para la esfera (z=1540..1940)
+hood_cornice_housing = box(500.0, 330.0, 35.0, z0=1540)
+  | bevel(top_rim, 6.0)
+  | bevel(bottom_rim, 4.0)
+  | add(box(420.0, 280.0, 330.0, z0=1575) | bevel(vertical, 4.0))
+  | add(box(504.0, 334.0, 35.0, z0=1905) | bevel(top_rim, 7.0) | bevel(bottom_rim, 4.0))
+  | cut(box(316.0, 120.0, 294.0, z0=1593) | move(0, -100, 0))
+  | mat("polished_mahogany_hood", color=(0.26, 0.14, 0.09), metallic=0.05, roughness=0.36)
+
+# 9..10 Columnas torneadas flanqueando el copete superior (x=+/-226, y=-146, z=1575..1905)
+_hood_column = box(32.0, 32.0, 28.0, z0=1575)
+  | bevel(top_rim, 2.5)
+  | add(box(32.0, 32.0, 28.0, z0=1877) | bevel(bottom_rim, 2.5))
+  | add(cyl(13.0, 274.0, z0=1603) | cut(box(2.5, 4.0, 220.0, z0=1630) | move(12.5, 0, 0) | pattern_radial(8, r=0, axis=z)))
+hood_column_left = _hood_column | move(-226.0, -146.0, 0) | mat("fluted_walnut_column", color=(0.22, 0.13, 0.08), metallic=0.04, roughness=0.40)
+hood_column_right = _hood_column | move(226.0, -146.0, 0) | mat("fluted_walnut_column", color=(0.22, 0.13, 0.08), metallic=0.04, roughness=0.40)
+
+# 11. Esfera horaria esmaltada con índices horarios radiales grabados (y=-50..-40, z=1600..1880)
+clock_dial_faceplate = box(288.0, 10.0, 280.0, z0=1600)
+  | bevel(outer_rim, 1.5)
+  | cut(box(4.0, 4.0, 18.0, z0=1830) | move(0, -5, 0) | move(0, 0, -1740) | pattern_radial(12, r=0, axis=y) | move(0, 0, 1740))
+  | move(0, -45.0, 0)
+  | mat("ivory_enamel_dial", color=(0.94, 0.90, 0.80), metallic=0.02, roughness=0.28)
+
+# 12. Bisel circular dorado de latón apoyado a ras sobre la esfera (y=-58..-50, z=1740)
+clock_brass_bezel = (cyl(114.0, 8.0, axis=y) | cut(cyl(96.0, 12.0, axis=y)))
+  | bevel(outer_rim, 1.5)
+  | align(y, max, -50.0)
+  | move(0, 0, 1740)
+  | mat("gilt_dial_bezel", color=(0.86, 0.68, 0.28), metallic=0.94, roughness=0.18)
+
+# 13. Eje central y manecillas horaria/minutera en acero azulado apoyadas a ras de la esfera (z=1740)
+clock_hands_assembly = cyl(8.0, 10.0, axis=y)
+  | bevel(outer_rim, 1.2)
+  | add(box(6.0, 4.0, 84.0, z0=0) | bevel(outer_rim, 0.5) | move(0, -2.0, 0))
+  | add(box(7.0, 4.0, 58.0, z0=0) | bevel(outer_rim, 0.5) | rot(0, -52, 0) | move(0, -2.0, 0))
+  | align(y, max, -50.0)
+  | move(0, 0, 1740)
+  | mat("blued_clock_hands", color=(0.14, 0.17, 0.24), metallic=0.88, roughness=0.22)
+
+# 14. Frontón superior partido en cuello de cisne y pináculo central torneado (z=1940..2180)
+swan_neck_pediment_crown = box(460.0, 290.0, 46.0, z0=1940)
+  | bevel(top_rim, 4.0)
+  | add(loft([
+      (1986, [(-220, -140), (-78, -140), (-78, 120), (-220, 120)]),
+      (2060, [(-195, -140), (-92, -140), (-92, 120), (-195, 120)]),
+      (2105, [(-160, -140), (-118, -140), (-118, 120), (-160, 120)])
+    ]) | bevel(outer_rim, 3.0))
+  | add(loft([
+      (1986, [(78, -140), (220, -140), (220, 120), (78, 120)]),
+      (2060, [(92, -140), (195, -140), (195, 120), (92, 120)]),
+      (2105, [(118, -140), (160, -140), (160, 120), (118, 120)])
+    ]) | bevel(outer_rim, 3.0))
+  | add(box(64.0, 64.0, 34.0, z0=1986) | bevel(top_rim, 3.0) | move(0, -20, 0))
+  | add(revolve([
+      (0.0, 2020.0),
+      (18.0, 2020.0),
+      (14.0, 2040.0),
+      (30.0, 2085.0),
+      (24.0, 2120.0),
+      (10.0, 2140.0),
+      (16.0, 2158.0),
+      (6.0, 2178.0),
+      (0.0, 2180.0)
+    ]) | move(0, -20, 0))
+  | mat("carved_pediment_finial", color=(0.30, 0.18, 0.10), metallic=0.18, roughness=0.34)

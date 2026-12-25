@@ -1,0 +1,8 @@
+{
+  "name": "Remix  El Gato Negro 2",
+  "description": "Estudio cinematográfico virtual determinista sobre Diorama para adaptar íntegramente obras literarias a secuencias 3D reproducibles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

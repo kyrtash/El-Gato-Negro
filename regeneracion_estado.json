@@ -1,0 +1,121 @@
+{
+  "engine": "sculta 0.4.6",
+  "rules": {
+    "units": "mm",
+    "multipart_range": [8, 15],
+    "strict_watertight": true,
+    "critique_clean": true
+  },
+  "pendientes": [],
+  "completados": [
+    {
+      "id": "Barrel_01",
+      "script": "sculta/Barrel_01.sculta",
+      "outGlb": "public/assets/sculta/Barrel_01.glb",
+      "parts": 11,
+      "sizeMm": [561.57, 561.57, 880.0],
+      "watertight": true,
+      "lintClean": true
+    },
+    {
+      "id": "Lantern_01",
+      "script": "sculta/Lantern_01.sculta",
+      "outGlb": "public/assets/sculta/Lantern_01.glb",
+      "parts": 12,
+      "sizeMm": [117.94, 110.0, 296.75],
+      "watertight": true,
+      "lintClean": true
+    },
+    {
+      "id": "WoodenChair_01",
+      "script": "sculta/WoodenChair_01.sculta",
+      "outGlb": "public/assets/sculta/WoodenChair_01.glb",
+      "parts": 14,
+      "sizeMm": [460.0, 458.0, 982.0],
+      "watertight": true,
+      "lintClean": true
+    },
+    {
+      "id": "fancy_picture_frame_01",
+      "script": "sculta/fancy_picture_frame_01.sculta",
+      "outGlb": "public/assets/sculta/fancy_picture_frame_01.glb",
+      "parts": 12,
+      "sizeMm": [603.0, 40.5, 464.0],
+      "watertight": true,
+      "lintClean": true
+    },
+    {
+      "id": "fern_02",
+      "script": "sculta/fern_02.sculta",
+      "outGlb": "public/assets/sculta/fern_02.glb",
+      "parts": 13,
+      "sizeMm": [895.75, 921.48, 428.38],
+      "watertight": true,
+      "lintClean": true
+    },
+    {
+      "id": "mantel_clock_01",
+      "script": "sculta/mantel_clock_01.sculta",
+      "outGlb": "public/assets/sculta/mantel_clock_01.glb",
+      "parts": 13,
+      "sizeMm": [342.0, 126.0, 215.0],
+      "watertight": true,
+      "lintClean": true
+    },
+    {
+      "id": "Hero_Axe",
+      "script": "sculta/Hero_Axe.sculta",
+      "outGlb": "public/assets/sculta/Hero_Axe.glb",
+      "parts": 10,
+      "sizeMm": [41.55, 228.0, 753.0],
+      "watertight": true,
+      "lintClean": true
+    },
+    {
+      "id": "Hero_PocketKnife",
+      "script": "sculta/Hero_PocketKnife.sculta",
+      "outGlb": "public/assets/sculta/Hero_PocketKnife.glb",
+      "parts": 10,
+      "sizeMm": [20.8, 18.0, 245.0],
+      "watertight": true,
+      "lintClean": true
+    },
+    {
+      "id": "Hero_GinBottle",
+      "script": "sculta/Hero_GinBottle.sculta",
+      "outGlb": "public/assets/sculta/Hero_GinBottle.glb",
+      "parts": 11,
+      "sizeMm": [104.0, 104.0, 310.0],
+      "watertight": true,
+      "lintClean": true
+    },
+    {
+      "id": "Hero_GrandfatherClock",
+      "script": "sculta/Hero_GrandfatherClock.sculta",
+      "outGlb": "public/assets/sculta/Hero_GrandfatherClock.glb",
+      "parts": 14,
+      "sizeMm": [540.0, 340.0, 2180.0],
+      "watertight": true,
+      "lintClean": true
+    },
+    {
+      "id": "Hero_WritingDesk",
+      "script": "sculta/Hero_WritingDesk.sculta",
+      "outGlb": "public/assets/sculta/Hero_WritingDesk.glb",
+      "parts": 14,
+      "sizeMm": [1480.0, 840.0, 820.0],
+      "watertight": true,
+      "lintClean": true
+    },
+    {
+      "id": "Hero_IronShackles",
+      "script": "sculta/Hero_IronShackles.sculta",
+      "outGlb": "public/assets/sculta/Hero_IronShackles.glb",
+      "parts": 14,
+      "sizeMm": [160.0, 68.0, 580.0],
+      "watertight": true,
+      "lintClean": true
+    }
+  ],
+  "fallidos": []
+}

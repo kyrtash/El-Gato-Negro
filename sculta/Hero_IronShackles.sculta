@@ -1,0 +1,63 @@
+units("mm")
+
+# Hero_IronShackles — Grilletes murales de hierro forjado (160 x 61 x 580 mm)
+# 1. Placa mural de anclaje en hierro forjado con perímetro biselado (y=-7..7, z=430..580)
+wall_anchor_plate = box(160.0, 14.0, 150.0, z0=430)
+  | bevel(outer_rim, 4.0)
+  | mat("forged_wrought_iron", color=(0.14, 0.14, 0.16), metallic=0.88, roughness=0.58)
+
+# 2..5 Cuatro pernos hexagonales de anclaje mural con arandela apoyados a ras en y=7
+_hex_bolt = cyl(13.0, 4.0, axis=y)
+  | bevel(outer_rim, 0.8)
+  | add(loft([
+      (0.0, [(9.5, 0.0), (4.75, 8.23), (-4.75, 8.23), (-9.5, 0.0), (-4.75, -8.23), (4.75, -8.23)]),
+      (11.0, [(9.5, 0.0), (4.75, 8.23), (-4.75, 8.23), (-9.5, 0.0), (-4.75, -8.23), (4.75, -8.23)])
+    ]) | bevel(top_rim, 1.0) | rot(-90, 0, 0) | move(0, 1.5, 0))
+  | align(y, min, 7.0)
+
+anchor_bolt_tl = _hex_bolt | move(-52.0, 0, 550.0) | mat("aged_iron_fastener", color=(0.18, 0.17, 0.19), metallic=0.90, roughness=0.46)
+anchor_bolt_tr = _hex_bolt | move(52.0, 0, 550.0) | mat("aged_iron_fastener", color=(0.18, 0.17, 0.19), metallic=0.90, roughness=0.46)
+anchor_bolt_bl = _hex_bolt | move(-52.0, 0, 460.0) | mat("aged_iron_fastener", color=(0.18, 0.17, 0.19), metallic=0.90, roughness=0.46)
+anchor_bolt_br = _hex_bolt | move(52.0, 0, 460.0) | mat("aged_iron_fastener", color=(0.18, 0.17, 0.19), metallic=0.90, roughness=0.46)
+
+# 6. Cáncamo mural forjado soldado a ras de la placa (y=7..61, z=474..536)
+wall_staple_eye = box(16.0, 54.0, 62.0, z0=474)
+  | bevel(outer_rim, 2.5)
+  | cut(box(20.0, 40.0, 34.0, z0=488) | move(0, -7.0, 0))
+  | align(y, min, 7.0)
+  | mat("hammered_iron_staple", color=(0.16, 0.15, 0.17), metallic=0.88, roughness=0.52)
+
+# 7..10 Cuatro eslabones de cadena forjada alternos enlazados sin solape (y_center=29, paso 78mm)
+_forged_link = box(46.0, 12.0, 102.0, z0=0)
+  | bevel(outer_rim, 2.0)
+  | cut(box(22.0, 18.0, 78.0, z0=12))
+
+chain_link_01 = _forged_link | move(0, 29.0, 398.0) | mat("dark_chain_iron", color=(0.15, 0.15, 0.17), metallic=0.89, roughness=0.48)
+chain_link_02 = _forged_link | rot(0, 0, 90) | move(0, 29.0, 320.0) | mat("dark_chain_iron", color=(0.15, 0.15, 0.17), metallic=0.89, roughness=0.48)
+chain_link_03 = _forged_link | move(0, 29.0, 242.0) | mat("dark_chain_iron", color=(0.15, 0.15, 0.17), metallic=0.89, roughness=0.48)
+chain_link_04 = _forged_link | rot(0, 0, 90) | move(0, 29.0, 164.0) | mat("dark_chain_iron", color=(0.15, 0.15, 0.17), metallic=0.89, roughness=0.48)
+
+# 11. Mordaza superior del grillete con argolla giratoria enlazada al último eslabón (z=54..188)
+wrist_cuff_upper_jaw = (cyl(54.0, 36.0, axis=y) | cut(cyl(38.0, 42.0, axis=y)))
+  | cut(box(120.0, 46.0, 60.0, z0=-60))
+  | add(box(22.0, 36.0, 14.0, z0=0) | bevel(outer_rim, 2.0) | move(-47.0, 0, 0))
+  | add(box(22.0, 36.0, 14.0, z0=0) | bevel(outer_rim, 2.0) | move(47.0, 0, 0))
+  | add(_forged_link | move(0, 0, 32.0))
+  | move(0, 29.0, 54.0)
+  | mat("forged_cuff_iron", color=(0.13, 0.13, 0.15), metallic=0.90, roughness=0.50)
+
+# 12. Mordaza inferior abisagrada del grillete apoyada a ras bajo la mordaza superior (z=0..54)
+wrist_cuff_lower_jaw = (cyl(54.0, 36.0, axis=y) | cut(cyl(38.0, 42.0, axis=y)))
+  | cut(box(120.0, 46.0, 60.0, z0=0))
+  | add(box(22.0, 36.0, 14.0, z0=-14) | bevel(outer_rim, 2.0) | move(-47.0, 0, 0))
+  | add(box(22.0, 36.0, 14.0, z0=-14) | bevel(outer_rim, 2.0) | move(47.0, 0, 0))
+  | move(0, 29.0, 54.0)
+  | mat("forged_cuff_iron", color=(0.13, 0.13, 0.15), metallic=0.90, roughness=0.50)
+
+# 13..14 Pasadores remachados de bisagra y cierre apoyados a ras en las orejetas (y=5..11, z=54)
+_cuff_pin = cyl(7.0, 6.0, axis=y)
+  | bevel(outer_rim, 1.0)
+  | align(y, max, 11.0)
+
+cuff_hinge_pin = _cuff_pin | move(-48.0, 0, 54.0) | mat("peened_iron_rivet", color=(0.24, 0.22, 0.22), metallic=0.92, roughness=0.38)
+cuff_hasp_pin = _cuff_pin | move(48.0, 0, 54.0) | mat("peened_iron_rivet", color=(0.24, 0.22, 0.22), metallic=0.92, roughness=0.38)

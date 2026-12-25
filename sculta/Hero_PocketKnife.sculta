@@ -1,0 +1,67 @@
+units("mm")
+
+# Hero_PocketKnife — Cortaplumas victoriano plegable (22 x 34 x 245 mm)
+# 1. Bastidor central y muelle dorsal de acero templado (x=-2..2, y=-9..9, z=12..126)
+knife_spine_frame = box(4.0, 18.0, 114.0, z0=12)
+  | cut(box(2.2, 8.0, 96.0, z0=20) | move(0, 5.5, 0))
+  | bevel(outer_rim, 0.4)
+  | mat("brushed_steel_liner", color=(0.64, 0.67, 0.72), metallic=0.92, roughness=0.28)
+
+# 2. Virola trasera redondeada de laton con anilla de bolsillo (z=0..12)
+bolster_butt_cap = box(18.0, 18.0, 12.0, z0=0)
+  | bevel(vertical, 3.0)
+  | bevel(bottom_rim, 2.5)
+  | cut(cyl(2.0, 20.0, axis=x) | move(0, -3.0, 5.0))
+  | mat("aged_brass_fittings", color=(0.78, 0.61, 0.28), metallic=0.90, roughness=0.24)
+
+# 3. Virola frontal de pivote de laton (z=126..144)
+bolster_pivot_collar = box(18.0, 18.0, 18.0, z0=126)
+  | bevel(vertical, 3.0)
+  | bevel(top_rim, 1.5)
+  | mat("aged_brass_fittings", color=(0.78, 0.61, 0.28), metallic=0.90, roughness=0.24)
+
+# 4..5 Cachas de ebano talladas con ranuras antideslizantes (x=-9..-2 y x=2..9, z=12..126)
+_scale_groove = box(2.0, 12.0, 3.0, z0=34)
+ebony_scale_left = box(7.0, 18.0, 114.0, z0=12)
+  | align(x, max, -2.0)
+  | bevel(outer_rim, 1.2)
+  | cut(_scale_groove | move(-8.5, 0, 0) | pattern_linear(4, step=(0, 0, 16)))
+  | mat("polished_ebony_scale", color=(0.10, 0.08, 0.07), metallic=0.04, roughness=0.44)
+
+ebony_scale_right = box(7.0, 18.0, 114.0, z0=12)
+  | align(x, min, 2.0)
+  | bevel(outer_rim, 1.2)
+  | cut(_scale_groove | move(8.5, 0, 0) | pattern_linear(4, step=(0, 0, 16)))
+  | mat("polished_ebony_scale", color=(0.10, 0.08, 0.07), metallic=0.04, roughness=0.44)
+
+# 6. Escudete ovalado de laton en la cacha izquierda (apoyado a ras en x=-9.0, z=56..82)
+brass_shield_escutcheon = cyl(6.0, 1.4, axis=x)
+  | scale(1.0, 0.7, 2.0)
+  | bevel(outer_rim, 0.3)
+  | align(x, max, -9.0)
+  | move(0, 0, 69)
+  | mat("burnished_brass_shield", color=(0.84, 0.66, 0.30), metallic=0.94, roughness=0.20)
+
+# 7..8 Pasadores remachados de pivote de alpaca a ambos lados (x=+/-9.0, z=135)
+_pivot_stud = cyl(2.6, 1.4, axis=x) | bevel(outer_rim, 0.4)
+pivot_pin_cap_left = _pivot_stud | align(x, max, -9.0) | move(0, 0, 135) | mat("nickel_silver_pin", color=(0.80, 0.82, 0.85), metallic=0.94, roughness=0.22)
+pivot_pin_cap_right = _pivot_stud | align(x, min, 9.0) | move(0, 0, 135) | mat("nickel_silver_pin", color=(0.80, 0.82, 0.85), metallic=0.94, roughness=0.22)
+
+# 9. Talón/ricasso de hoja plegable con uñero de apertura (z=144..166)
+blade_spine_ricasso = box(3.8, 16.0, 22.0, z0=144)
+  | bevel(outer_rim, 0.3)
+  | cut(box(1.5, 5.0, 12.0, z0=151) | move(-1.5, 4.0, 0))
+  | mat("forged_blade_steel", color=(0.70, 0.73, 0.78), metallic=0.95, roughness=0.20)
+
+# 10. Hoja acanalada tipo clip-point afilada apoyada sobre el ricasso (z=166..245)
+_blade_fuller = box(1.2, 4.0, 48.0, z0=172)
+clip_point_blade = loft([
+  (166, [(-1.9, -8.0), (1.9, -8.0), (0.3, 8.0), (-0.3, 8.0)]),
+  (205, [(-1.7, -8.0), (1.7, -8.0), (0.3, 7.5), (-0.3, 7.5)]),
+  (228, [(-1.2, -5.0), (1.2, -5.0), (0.2, 5.5), (-0.2, 5.5)]),
+  (245, [(-0.4, -0.5), (0.4, -0.5), (0.1, 0.8), (-0.1, 0.8)])
+])
+  | bevel(outer_rim, 0.25)
+  | cut(_blade_fuller | move(-1.7, -2.0, 0))
+  | cut(_blade_fuller | move(1.7, -2.0, 0))
+  | mat("honed_carbon_steel", color=(0.76, 0.79, 0.84), metallic=0.96, roughness=0.14)

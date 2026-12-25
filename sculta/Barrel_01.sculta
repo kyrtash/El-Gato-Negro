@@ -1,0 +1,95 @@
+units("mm")
+
+# Barrel_01 — Tonel victoriano de roble y laton (563 x 563 x 880 mm)
+# 1. Cuerpo principal hueco de duelas de roble abombadas con ranuras verticales radiales
+_stave_slot = box(5, 16, 840, z0=20) | bevel(vertical, 1.0)
+barrel_oak_shell = revolve([
+  (214, 0), (236, 0), (254, 150), (272, 310), (281.5, 440),
+  (272, 570), (254, 730), (236, 880), (214, 880),
+  (214, 816), (230, 816), (246, 440), (230, 64), (214, 64), (214, 0)
+], segs=32)
+  | cut(_stave_slot | pattern_radial(16, r=283, axis=z))
+  | bevel(top_rim, 1.8)
+  | bevel(bottom_rim, 1.8)
+  | mat("aged_oak_staves", color=(0.42, 0.25, 0.13), metallic=0.04, roughness=0.72)
+
+# 2. Tapa inferior encajada en el interior del rebaje inferior (z=36..64) con juntas entre tablas
+bottom_head_disc = cyl(213.5, 28, z0=36)
+  | cut(box(390, 3.5, 5, z0=35.5) | move(0, -70, 0))
+  | cut(box(390, 3.5, 5, z0=35.5) | move(0, 70, 0))
+  | bevel(top_rim, 1.4)
+  | bevel(bottom_rim, 1.4)
+  | mat("oak_head_wood", color=(0.35, 0.21, 0.11), metallic=0.04, roughness=0.76)
+
+# 3. Tapa superior encajada en el interior del rebaje superior (z=816..844) con juntas entre tablas
+top_head_disc = cyl(213.5, 28, z0=816)
+  | cut(box(390, 3.5, 5, z0=840.5) | move(0, -70, 0))
+  | cut(box(390, 3.5, 5, z0=840.5) | move(0, 70, 0))
+  | bevel(top_rim, 1.4)
+  | bevel(bottom_rim, 1.4)
+  | mat("oak_head_wood", color=(0.35, 0.21, 0.11), metallic=0.04, roughness=0.76)
+
+# 4..7 Aros de hierro conicos cerrados (zunchos de tonelero) con 12 remaches radiales cada uno
+_rivet_head = cyl(5.0, 4.5, axis=x) | bevel(top_rim, 1.0)
+
+hoop_lower_chime = revolve([
+  (247.0, 46), (252.2, 46), (257.2, 88), (252.0, 88), (247.0, 46)
+], segs=32)
+  | add(_rivet_head | pattern_radial(12, r=254.6, axis=z) | move(0, 0, 67))
+  | bevel(top_rim, 1.0)
+  | bevel(bottom_rim, 1.0)
+  | mat("forged_iron_hoop", color=(0.15, 0.17, 0.20), metallic=0.88, roughness=0.42)
+
+hoop_lower_quarter = revolve([
+  (262.0, 210), (267.2, 210), (271.7, 248), (266.5, 248), (262.0, 210)
+], segs=32)
+  | add(_rivet_head | pattern_radial(12, r=269.4, axis=z) | move(0, 0, 229))
+  | bevel(top_rim, 1.0)
+  | bevel(bottom_rim, 1.0)
+  | mat("forged_iron_hoop", color=(0.15, 0.17, 0.20), metallic=0.88, roughness=0.42)
+
+hoop_upper_quarter = revolve([
+  (266.5, 632), (271.7, 632), (267.2, 670), (262.0, 670), (266.5, 632)
+], segs=32)
+  | add(_rivet_head | pattern_radial(12, r=269.4, axis=z) | move(0, 0, 651))
+  | bevel(top_rim, 1.0)
+  | bevel(bottom_rim, 1.0)
+  | mat("forged_iron_hoop", color=(0.15, 0.17, 0.20), metallic=0.88, roughness=0.42)
+
+hoop_upper_chime = revolve([
+  (252.0, 792), (257.2, 792), (252.2, 834), (247.0, 834), (252.0, 792)
+], segs=32)
+  | add(_rivet_head | pattern_radial(12, r=254.6, axis=z) | move(0, 0, 813))
+  | bevel(top_rim, 1.0)
+  | bevel(bottom_rim, 1.0)
+  | mat("forged_iron_hoop", color=(0.15, 0.17, 0.20), metallic=0.88, roughness=0.42)
+
+# 8. Casquillo de laton roscado apoyado a ras sobre top_head_disc
+bung_collar_brass = pipe(30, 18.0, 14)
+  | on(top_head_disc)
+  | move(0, 75, 0)
+  | bevel(top_rim, 1.5)
+  | mat("aged_brass_fittings", color=(0.76, 0.59, 0.27), metallic=0.90, roughness=0.28)
+
+# 9. Tapon roscado de laton/corcho apoyado a ras sobre top_head_disc dentro del casquillo
+bung_stopper_threaded = thread(14.0, 16.5, 3.6, 4)
+  | add(box(22, 22, 12, z0=14.4) | bevel(vertical, 2.2) | bevel(top_rim, 1.4))
+  | on(top_head_disc)
+  | move(0, 75, 0)
+  | mat("cork_brass_bung", color=(0.56, 0.40, 0.22), metallic=0.25, roughness=0.62)
+
+# 10. Grifo lateral de laton en la barriga frontal con boquilla vertedora soldada
+spigot_tap_body = pipe(21, 10, 14, axis=y)
+  | align(y, min, 281.8)
+  | align(z, center, 440)
+  | add(pipe(10.5, 6.0, 62, axis=y) | align(y, min, 294.5) | align(z, center, 440))
+  | add(pipe(9.5, 5.5, 30) | move(0, 350, 416))
+  | bevel(outer_rim, 1.0)
+  | mat("aged_brass_fittings", color=(0.78, 0.61, 0.29), metallic=0.92, roughness=0.24)
+
+# 11. Llave en T superior apoyada sobre el cuello del grifo
+spigot_valve_handle = cyl(5.5, 16, z0=450.5)
+  | add(cyl(4.5, 44, axis=x) | move(0, 0, 466.5) | bevel(top_rim, 0.8))
+  | move(0, 326, 0)
+  | bevel(top_rim, 0.8)
+  | mat("cast_iron_valve", color=(0.20, 0.22, 0.25), metallic=0.86, roughness=0.38)

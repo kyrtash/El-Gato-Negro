@@ -1,0 +1,98 @@
+units("mm")
+
+# Hero_Axe — Hacha victoriana de sotano (48 x 225 x 760 mm)
+# 1. Cantonera inferior de laton en el pomo con anilla pasante (z=0..12)
+pommel_brass_heel = loft([
+  (0, [(-13, -24), (13, -24), (13, 24), (-13, 24)]),
+  (12, [(-15, -28), (15, -28), (15, 28), (-15, 28)])
+])
+  | bevel(vertical, 4.0)
+  | bevel(bottom_rim, 1.5)
+  | cut(cyl(3.0, 34, axis=x) | move(0, 14, 6))
+  | mat("aged_brass_fittings", color=(0.76, 0.59, 0.27), metallic=0.90, roughness=0.28)
+
+# 2. Pomo ensanchado ("fawn's foot") de nogal torneado apoyado en la cantonera (z=12..54)
+handle_pommel_knob = loft([
+  (12, [(-15, -28), (15, -28), (15, 28), (-15, 28)]),
+  (32, [(-16, -32), (16, -32), (16, 26), (-16, 26)]),
+  (54, [(-14, -18), (14, -18), (14, 18), (-14, 18)])
+])
+  | bevel(vertical, 5.0)
+  | mat("hickory_wood_handle", color=(0.43, 0.27, 0.14), metallic=0.04, roughness=0.66)
+
+# 3. Tramo inferior del astil antes de la empuñadura (z=54..120)
+hickory_lower_grip = loft([
+  (54, [(-14, -18), (14, -18), (14, 18), (-14, 18)]),
+  (120, [(-13, -15), (13, -15), (13, 18), (-13, 18)])
+])
+  | bevel(vertical, 5.0)
+  | mat("hickory_wood_handle", color=(0.43, 0.27, 0.14), metallic=0.04, roughness=0.66)
+
+# 4. Empuñadura acanalada de cuero cosido (z=120..270, con ranuras ergonomicas)
+_grip_rib = box(40, 48, 3.5, z0=140) | cut(cyl(13.0, 6.0, z0=139) | scale(1.0, 1.18, 1.0))
+grip_leather_wrap = loft([
+  (120, [(-15, -17), (15, -17), (15, 20), (-15, 20)]),
+  (195, [(-16, -20), (16, -20), (16, 17), (-16, 17)]),
+  (270, [(-15, -20), (15, -20), (15, 16), (-15, 16)])
+])
+  | bevel(vertical, 5.5)
+  | bevel(top_rim, 1.2)
+  | bevel(bottom_rim, 1.2)
+  | cut(_grip_rib | pattern_linear(6, step=(0, 0, 20)))
+  | mat("worn_leather_grip", color=(0.18, 0.11, 0.08), metallic=0.04, roughness=0.76)
+
+# 5. Astil curvo ergonomico superior mediante loft en S (z=270..568)
+hickory_upper_shaft = loft([
+  (270, [(-13, -18), (13, -18), (13, 14), (-13, 14)]),
+  (415, [(-13, -24), (13, -24), (13, 10), (-13, 10)]),
+  (568, [(-14, -16), (14, -16), (14, 22), (-14, 22)])
+])
+  | bevel(vertical, 5.5)
+  | mat("hickory_wood_handle", color=(0.43, 0.27, 0.14), metallic=0.04, roughness=0.66)
+
+# 6. Collarin protector de laton con remaches laterales bajo la cabeza (z=568..620)
+_collar_pin = cyl(2.4, 3.0, axis=x) | bevel(outer_rim, 0.4)
+brass_neck_collar = loft([
+  (568, [(-16, -18), (16, -18), (16, 24), (-16, 24)]),
+  (620, [(-17, -17), (17, -17), (17, 25), (-17, 25)])
+])
+  | bevel(vertical, 5.5)
+  | bevel(bottom_rim, 1.2)
+  | add(_collar_pin | move(-16.5, 4, 594))
+  | add(_collar_pin | move(16.5, 4, 594))
+  | mat("aged_brass_fittings", color=(0.76, 0.59, 0.27), metallic=0.90, roughness=0.28)
+
+# 7. Cabeza de hierro forjado acampanada con acanaladuras laterales (z=620..735, y=-44..132)
+_cheek_fuller = box(4.0, 76, 34, z0=660)
+forged_axe_head_body = loft([
+  (620, [(-19, -22), (19, -22), (14, 65), (12, 118), (-12, 118), (-14, 65)]),
+  (678, [(-21, -44), (21, -44), (16, 55), (10, 128), (-10, 128), (-16, 55)]),
+  (735, [(-19, -44), (19, -44), (15, 50), (11, 132), (-11, 132), (-15, 50)])
+])
+  | bevel(outer_rim, 1.6)
+  | cut(_cheek_fuller | move(-19, 32, 0))
+  | cut(_cheek_fuller | move(19, 32, 0))
+  | mat("forged_iron_head", color=(0.20, 0.22, 0.25), metallic=0.88, roughness=0.44)
+
+# 8. Talón percutor templado trasero apoyado a ras tras el ojo (y=-54..-44, z=668..735)
+poll_striking_plate = box(34, 10, 62, z0=670)
+  | bevel(outer_rim, 2.0)
+  | align(y, max, -44.0)
+  | mat("tempered_steel_poll", color=(0.36, 0.38, 0.42), metallic=0.92, roughness=0.34)
+
+# 9. Filo acerado biselado de doble vaciado en el frente de la hoja (y=118..172, z=620..735)
+honed_steel_bit = loft([
+  (620, [(-9, 118), (9, 118), (0.8, 158), (-0.8, 158)]),
+  (678, [(-9, 128), (9, 128), (0.8, 174), (-0.8, 174)]),
+  (735, [(-9, 132), (9, 132), (0.8, 164), (-0.8, 164)])
+])
+  | bevel(outer_rim, 0.4)
+  | mat("honed_carbon_steel", color=(0.72, 0.75, 0.80), metallic=0.96, roughness=0.16)
+
+# 10. Cuña de acero y madera en la coronacion del ojo del hacha (z=735..756)
+head_eye_wedge_cap = box(24, 38, 18, z0=735)
+  | bevel(vertical, 4.0)
+  | bevel(top_rim, 1.8)
+  | cut(box(4.0, 26, 5, z0=749) | move(0, 4, 0))
+  | move(0, 4, 0)
+  | mat("aged_brass_fittings", color=(0.68, 0.52, 0.24), metallic=0.85, roughness=0.36)

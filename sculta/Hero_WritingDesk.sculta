@@ -1,0 +1,109 @@
+units("mm")
+
+# Hero_WritingDesk — Escritorio victoriano de caoba y latón (1480 x 840 x 820 mm)
+# 1..4 Cuatro patas torneadas con casquillo inferior biselado y espiga superior (z=0..640)
+_desk_leg = revolve([
+  (0.0, 0.0),
+  (18.0, 0.0),
+  (20.0, 36.0),
+  (15.0, 56.0),
+  (24.0, 160.0),
+  (17.0, 290.0),
+  (29.0, 420.0),
+  (21.0, 520.0),
+  (27.0, 570.0),
+  (0.0, 570.0)
+])
+  | add(box(68.0, 68.0, 70.0, z0=570) | bevel(vertical, 4.0) | bevel(bottom_rim, 3.0))
+
+leg_front_left = _desk_leg | move(-620.0, -320.0, 0) | mat("turned_mahogany_leg", color=(0.24, 0.13, 0.08), metallic=0.05, roughness=0.40)
+leg_front_right = _desk_leg | move(620.0, -320.0, 0) | mat("turned_mahogany_leg", color=(0.24, 0.13, 0.08), metallic=0.05, roughness=0.40)
+leg_rear_left = _desk_leg | move(-620.0, 320.0, 0) | mat("turned_mahogany_leg", color=(0.24, 0.13, 0.08), metallic=0.05, roughness=0.40)
+leg_rear_right = _desk_leg | move(620.0, 320.0, 0) | mat("turned_mahogany_leg", color=(0.24, 0.13, 0.08), metallic=0.05, roughness=0.40)
+
+# 5. Faldón estructural con paneles laterales rebajados y vano hueco frontal para el cajón (z=640..730)
+desk_apron_carcass = box(1330.0, 730.0, 90.0, z0=640)
+  | bevel(vertical, 4.0)
+  | bevel(bottom_rim, 2.0)
+  | cut(box(620.0, 420.0, 62.0, z0=652) | move(0, -170.0, 0))
+  | cut(box(10.0, 540.0, 54.0, z0=658) | move(-664.0, 0, 0))
+  | cut(box(10.0, 540.0, 54.0, z0=658) | move(664.0, 0, 0))
+  | cut(box(1120.0, 10.0, 54.0, z0=658) | move(0, 364.0, 0))
+  | mat("carved_mahogany_apron", color=(0.26, 0.14, 0.09), metallic=0.04, roughness=0.42)
+
+# 6. Cajón central deslizante de nogal hueco con frente sobresaliente biselado (z=649..721)
+center_drawer_unit = box(612.0, 380.0, 56.0, z0=654)
+  | cut(box(572.0, 340.0, 42.0, z0=669))
+  | move(0, -175.0, 0)
+  | add(box(636.0, 22.0, 72.0, z0=649) | bevel(outer_rim, 3.0) | align(y, max, -365.0))
+  | mat("walnut_drawer_front", color=(0.30, 0.17, 0.10), metallic=0.05, roughness=0.38)
+
+# 7. Tirador de latón antiguo tipo cuello de cisne apoyado a ras en el frente del cajón (y=-387)
+brass_drawer_pull = box(112.0, 4.0, 28.0, z0=671)
+  | bevel(outer_rim, 1.0)
+  | add(cyl(4.0, 14.0, axis=y) | move(-38, -8, 685))
+  | add(cyl(4.0, 14.0, axis=y) | move(38, -8, 685))
+  | add(box(82.0, 6.0, 7.0, z0=681.5) | bevel(outer_rim, 1.5) | move(0, -15, 0))
+  | align(y, max, -387.0)
+  | mat("aged_brass_pull", color=(0.80, 0.63, 0.28), metallic=0.92, roughness=0.24)
+
+# 8. Tablero superior de caoba maciza con moldura perimetral biselada y cajeado para tapete (z=730..760)
+beveled_mahogany_desktop = box(1480.0, 840.0, 30.0, z0=730)
+  | bevel(top_rim, 4.0)
+  | bevel(bottom_rim, 3.0)
+  | cut(box(768.0, 428.0, 6.0, z0=755) | move(0, -60.0, 0))
+  | mat("polished_mahogany_top", color=(0.28, 0.15, 0.09), metallic=0.06, roughness=0.32)
+
+# 9. Tapete central de cuero repujado encajado a ras en el rebaje del tablero (z=755..764)
+leather_blotter_inlay = box(760.0, 420.0, 9.0, z0=755)
+  | bevel(top_rim, 1.2)
+  | move(0, -60.0, 0)
+  | mat("oxblood_desk_leather", color=(0.14, 0.22, 0.16), metallic=0.02, roughness=0.68)
+
+# 10. Galería trasera moldurada con doble canal acanalado para plumas (z=760..792)
+rear_pen_gallery_ledge = box(1360.0, 66.0, 32.0, z0=760)
+  | bevel(top_rim, 3.0)
+  | bevel(vertical, 4.0)
+  | cut(cyl(8.0, 420.0, axis=x) | move(-240, -14, 792))
+  | cut(cyl(8.0, 420.0, axis=x) | move(240, -14, 792))
+  | move(0, 376.0, 0)
+  | mat("carved_mahogany_gallery", color=(0.24, 0.13, 0.08), metallic=0.05, roughness=0.38)
+
+# 11. Tintero octogonal tallado de cristal apoyado sobre el tablero derecho (x=510, y=200, z=760..794)
+cut_crystal_inkwell = box(62.0, 62.0, 34.0, z0=760)
+  | bevel(vertical, 12.0)
+  | bevel(top_rim, 3.0)
+  | cut(cyl(18.0, 24.0, z0=772))
+  | move(510.0, 200.0, 0)
+  | mat("cut_inkwell_crystal", color=(0.76, 0.86, 0.88), metallic=0.0, roughness=0.08, transmission=0.86)
+
+# 12. Cuello y tapa abisagrada de latón apoyada a ras sobre el tintero (z=794..808)
+brass_inkwell_cap = (cyl(22.0, 6.0, z0=794) | cut(cyl(17.5, 8.0, z0=793)))
+  | add(cyl(20.0, 8.0, z0=800) | bevel(top_rim, 3.0))
+  | add(box(12.0, 8.0, 10.0, z0=795) | move(0, 21.0, 0))
+  | move(510.0, 200.0, 0)
+  | mat("aged_brass_inkwell_lid", color=(0.82, 0.66, 0.28), metallic=0.92, roughness=0.22)
+
+# 13. Candelero de platillo en latón con asa anular apoyado sobre el tablero izquierdo (x=-510, y=200, z=760..796)
+brass_chamberstick_holder = revolve([
+  (0.0, 760.0),
+  (56.0, 760.0),
+  (58.0, 769.0),
+  (46.0, 771.0),
+  (18.0, 765.0),
+  (16.0, 784.0),
+  (12.0, 784.0),
+  (11.5, 768.0),
+  (0.0, 768.0)
+])
+  | add(box(18.0, 8.0, 7.0, z0=762) | move(-52.0, 0, 0))
+  | add(cyl(16.0, 6.0, axis=x) | cut(cyl(10.0, 10.0, axis=x)) | move(-62.0, 0, 780.0))
+  | move(-510.0, 200.0, 0)
+  | mat("burnished_chamberstick_brass", color=(0.84, 0.67, 0.30), metallic=0.93, roughness=0.20)
+
+# 14. Vela de cera encajada a ras en la cazoleta del candelero (x=-510, y=200, z=768..820)
+beeswax_taper_candle = cyl(11.2, 50.0, z0=768)
+  | bevel(top_rim, 2.0)
+  | add(cyl(1.1, 4.0, z0=816))
+  | move(-510.0, 200.0, 0)
+  | mat("tallow_beeswax_candle", color=(0.90, 0.85, 0.70), metallic=0.0, roughness=0.72)
